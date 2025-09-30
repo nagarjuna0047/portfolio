@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Donga Nagarjuna | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.emailjs.com/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#7e22ce',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        .gradient-text { background: linear-gradient(90deg, #0ea5e9, #7e22ce); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(14, 165, 233, 0.2); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background: linear-gradient(90deg, #0ea5e9, #7e22ce); transition: width 0.3s ease; }
+        .nav-link:hover::after, .active::after { width: 100%; }
+        .timeline-item::before { content: ''; position: absolute; width: 15px; height: 15px; border-radius: 50%; left: -7.5px; top: 0; background: linear-gradient(135deg, #0ea5e9, #7e22ce); }
+        .skill-bar { height: 8px; border-radius: 4px; background-color: #1e293b; }
+        .skill-progress { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #0ea5e9, #7e22ce); transition: width 1s ease-in-out; }
+        .project-card { background: linear-gradient(145deg, #1e293b, #0f172a); box-shadow: 5px 5px 15px rgba(2, 6, 23, 0.5), -5px -5px 15px rgba(30, 41, 59, 0.5); }
+        .contact-input { background-color: #1e293b; border: 1px solid #334155; transition: all 0.3s ease; }
+        .contact-input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2); }
+        .btn-primary { background: linear-gradient(90deg, #0ea5e9, #7e22ce); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3); }
+        .social-icon { transition: all 0.3s ease; }
+        .social-icon:hover { transform: translateY(-3px); }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        .floating { animation: float 3s ease-in-out infinite; }
+        .social-links a i {
+          font-size: 32px;
+          width: 32px;
+          height: 32px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: color 0.2s;
+        }
+        .social-icon {
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9999px;
+          background-color: #1e293b;
+          margin: 0 8px;
+          transition: background-color 0.3s;
+        }
+        .social-icon:hover {
+          background-color: #0ea5e9;
+        }
+        .social-links a[aria-label="WhatsApp"] i { color: #25d366; }
+        .social-links a[aria-label="LinkedIn"] i { color: #0077b5; }
+        .social-links a[aria-label="Email"] i { color: #c71610; }
+        .social-links a[aria-label="GitHub"] i { color: #333; }
+    </style>
+</head>
+<body class="bg-dark text-slate-200">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-darker/80 backdrop-blur-sm z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Portfolio</a>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-slate-200 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <a href="#home" class="block py-2 nav-link active">Home</a>
+                <a href="#about" class="block py-2 nav-link">About</a>
+                <a href="#skills" class="block py-2 nav-link">Skills</a>
+                <a href="#projects" class="block py-2 nav-link">Projects</a>
+                <a href="#contact" class="block py-2 nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="gradient-text">Donga Nagarjuna</span></h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-slate-300">BTech (CSIT) Student - KL University</h2>
+                <p class="text-lg mb-8 text-slate-400 max-w-lg">
+                    Seeking a challenging position in a reputed organization where I can learn new skills, expand my knowledge,
+                    and leverage my learnings. To get an opportunity where I can make the best of my potential and contribute to the organization's growth.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="px-6 py-3 rounded-full btn-primary font-medium">Hire Me</a>
+                    <a href="#projects" class="px-6 py-3 rounded-full border border-primary text-primary font-medium hover:bg-primary/10 transition">View Work</a>
+                </div>
+                <div class="flex mt-8 space-x-4">
+                    <a href="https://github.com/nagarjuna0047" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-primary" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/nagarjuna-donga-7475a2299" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-blue-600" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-secondary blur-xl opacity-20"></div>
+                    <img src="Images/profile-photo.jpg" 
+                         alt="Profile" 
+                         class="relative w-full h-full object-cover rounded-full border-4 border-slate-800 floating" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                    <div class="relative w-64 h-64">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary to-secondary blur-xl opacity-20"></div>
+                        <img src="Images/profile-photo.jpg" 
+                             alt="About" 
+                             class="relative w-full h-full object-cover rounded-2xl border-4 border-slate-800" />
+                    </div>
+                </div>
+                
+                <div class="md:w-2/3 md:pl-12">
+                    <h3 class="text-2xl font-bold mb-6">Who am I?</h3>
+                    <p class="text-slate-400 mb-6">
+                        I am a CSIT student at KL University with hands-on experience in Java, Web Development, and Machine Learning projects.
+                        I have worked on real-time applications like a Sign Language Detection system and a Java Chess Simulator.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <h4 class="font-semibold mb-2">Name: <span class="text-slate-300">Donga Nagarjuna</span></h4>
+                            <h4 class="font-semibold mb-2">Email: <span class="text-slate-300">2320090047@klh.edu.in</span></h4>
+                            <h4 class="font-semibold mb-2">Phone: <span class="text-slate-300">+91 81259 20279</span></h4>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Age: <span class="text-slate-300">21</span></h4>
+                            <h4 class="font-semibold mb-2">Experience: <span class="text-slate-300">Fresher</span></h4>
+                            <h4 class="font-semibold mb-2">Location: <span class="text-slate-300">Hyderabad, India</span></h4>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="nagarjuna_resumeKLH.pdf" class="px-6 py-3 rounded-full btn-primary font-medium">Download CV</a>
+                        <a href="#contact" class="px-6 py-3 rounded-full border border-primary text-primary font-medium hover:bg-primary/10 transition">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Projects</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project: Sign Language Detection -->
+                <div class="project-card rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Images/im1.png" alt="Sign Language Detection" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Sign Language Detection</h3>
+                        <p class="text-slate-400 mb-4">
+                            Python-based sign language detection prototype using OpenCV & CNN.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">OpenCV</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project: Learning Management System -->
+                <div class="project-card rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Images/im2.png" alt="Learning Management System" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Learning Management System</h3>
+                        <p class="text-slate-400 mb-4">
+                            Web application providing students and faculty access to study materials and quizzes.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">Web App</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">LMS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project: Food Delivery System -->
+                <div class="project-card rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Images/im3.png" alt="Food Delivery System" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Food Delivery System</h3>
+                        <p class="text-slate-400 mb-4">
+                            Full-stack web application to register users, store data, and allow ordering from multiple restaurants.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">Full Stack</span>
+                            <span class="px-3 py-1 bg-slate-700 rounded-full text-sm">Web App</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    <p class="text-slate-400 mb-8">
+                        Feel free to reach out to me for any questions or opportunities. 
+                        I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-slate-800 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Location</h4>
+                                <p class="text-slate-400">Hyderabad, India</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-slate-800 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-slate-400">2320090047@klh.edu.in</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-slate-800 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Phone</h4>
+                                <p class="text-slate-400">+91 81259 20279</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="follow-me mt-8">
+                      <h4 class="font-bold mb-4">Follow Me</h4>
+                      <div class="social-links flex space-x-4">
+                        <a href="https://wa.me/918125920279" target="_blank" aria-label="WhatsApp" class="social-icon" rel="noopener noreferrer">
+                          <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nagarjuna-donga-7475a2299" target="_blank" aria-label="LinkedIn" class="social-icon" rel="noopener noreferrer">
+                          <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="mailto:2320090047@klh.edu.in" aria-label="Email" class="social-icon">
+                          <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://github.com/nagarjuna0047" target="_blank" aria-label="GitHub" class="social-icon" rel="noopener noreferrer">
+                          <i class="fab fa-github"></i>
+                        </a>
+                      </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
+                    <form action="https://formspree.io/f/2320090047@klh.edu.in" method="POST" class="space-y-6" id="contact-form">
+                        <input type="hidden" name="_subject" value="New Portfolio Contact" />
+                        <input type="hidden" name="_next" value="#contact" />
+                        <input type="hidden" name="_captcha" value="false" />
+                        
+                        <div>
+                            <label for="name" class="block mb-2 font-medium">Full Name *</label>
+                            <input type="text" id="name" name="name" required 
+                                   placeholder="Your full name"
+                                   class="w-full p-3 rounded-lg contact-input focus:ring-2 focus:ring-primary" />
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 font-medium">Email Address *</label>
+                            <input type="email" id="email" name="_replyto" required 
+                                   placeholder="your.email@example.com"
+                                   class="w-full p-3 rounded-lg contact-input focus:ring-2 focus:ring-primary" />
+                        </div>
+                        <div>
+                            <label for="subject" class="block mb-2 font-medium">Subject *</label>
+                            <input type="text" id="subject" name="subject" required 
+                                   placeholder="What is this about?"
+                                   class="w-full p-3 rounded-lg contact-input focus:ring-2 focus:ring-primary" />
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2 font-medium">Message *</label>
+                            <textarea id="message" name="message" rows="5" required 
+                                      placeholder="Tell me about your project or inquiry..."
+                                      class="w-full p-3 rounded-lg contact-input focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="px-6 py-3 rounded-full btn-primary font-medium">
+                            <span id="button-text">Send Message</span>
+                            <span id="button-loading" class="hidden">
+                                <i class="fas fa-spinner fa-spin mr-2"></i>Sending...
+                            </span>
+                        </button>
+                        </button>
+                        
+                                                    </span>
+                        </button>
+                        
+                        <!-- Alternative Contact Methods -->
+                        <div class="mt-4 p-4 bg-slate-800 rounded-lg">
+                            <p class="text-sm text-slate-300 mb-3">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                If the form doesn't work, you can also contact me directly:
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="mailto:2320090047@klh.edu.in?subject=Portfolio Contact&body=Hi [Your Name],%0D%0A%0D%0A[Just Leave Your Message Here]%0D%0A%0D%0ABest regards," 
+                                   class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition">
+                                    <i class="fas fa-envelope mr-2"></i>Direct Email
+                                </a>
+                                <a href="https://wa.me/918125920279?text=Hi%20Donga%20Nagarjuna,%20I%20found%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch." 
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg text-sm font-medium transition">
+                                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Success/Error Messages -->
+                        <div id="form-messages" class="hidden">
+                            <div id="success-message" class="hidden p-4 bg-green-600 rounded-lg">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Thank you! Your message has been sent successfully. I'll get back to you soon.
+                            </div>
+                            <div id="error-message" class="hidden p-4 bg-red-600 rounded-lg">
+                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                Sorry, there was an error sending your message. Please try again or contact me directly.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-6 mt-12">
+        <div class="container mx-auto px-6 text-center text-slate-400">
+            &copy; 2024 Donga Nagarjuna. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Contact form handling
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const buttonText = document.getElementById('button-text');
+        const buttonLoading = document.getElementById('button-loading');
+        const formMessages = document.getElementById('form-messages');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                // Show loading state
+                buttonText.classList.add('hidden');
+                buttonLoading.classList.remove('hidden');
+                submitBtn.disabled = true;
+                
+                // Hide previous messages
+                formMessages.classList.add('hidden');
+                successMessage.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                
+                // Let the form submit naturally to Formspree
+                // The page will redirect or show success based on Formspree response
+            });
+        }
+    </script>
+</body>
+</html>
